@@ -2,19 +2,11 @@ package entity;
 
 import jakarta.persistence.*;
 
-@Entity
-@Table(name="currency")
-public class Currency {
 
+@Entity
+
+public class Currency {
     @Id
-    /*
-    @GeneratedValue(strategy=GenerationType.IDENTITY)
-    private int id;
-    @Column(name="currency_name")
-    private String name;
-    @Column(name="currency_rate")
-    private(name="rate");
-     */
     private String abbreviation;
     private String name;
     private double rate;
