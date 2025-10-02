@@ -25,6 +25,25 @@ public class CurrencyController {
             view.getError().setText("Database connection failed or is closed.");
             return;
         }
+        List<Currency> initialCurrencies = List.of(
+                new Currency("USD", "US Dollar", 1.00),
+                new Currency("EUR", "Euro", 1.17),
+                new Currency("GBP", "British Pound", 0.73),
+                new Currency("JPY", "Japanese Yen", 147.51),
+                new Currency("CAD", "Canadian Dollar", 1.38),
+                new Currency("CHF", "Swiss Franc", 0.79),
+                new Currency("AUD", "Australian Dollar", 0.65),
+                new Currency("THB", "Thai Baht", 36.20),
+                new Currency("SGD", "Singapore Dollar", 1.37),
+                new Currency("MXN", "Mexican Peso", 17.45)
+        );
+
+        for (Currency currency : initialCurrencies) {
+            if (!currencyDao.existsByAbbreviation(currency.getAbbreviation())) {
+                currencyDao.persist(currency);
+            }
+        }
+
         List<Currency> currencies = currencyDao.findAll();
         if (currencies != null) {
             view.getSource().getItems().addAll(currencies);

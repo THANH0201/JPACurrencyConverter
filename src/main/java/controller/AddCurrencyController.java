@@ -35,25 +35,14 @@ public class AddCurrencyController {
             }
             if (dao.existsByAbbreviation(abbr)) {
                 Currency oldCurrency = dao.find(abbr);
-                dao.delete(oldCurrency);
-                dao.persist(currency);
+                oldCurrency.setName(name);
+                oldCurrency.setRate(rate);
+                dao.update(oldCurrency);
                 view.getMessageLabel().setText("Currency already exists and updated successfully.");
-                /*dao.update(currency);
-                List<Currency> currencies = dao.findAll();
-                view1.getSource().setItems(FXCollections.observableArrayList(currencies));
-                view1.getTarget().setItems(FXCollections.observableArrayList(currencies));
-                view1.getSource().getSelectionModel().clearSelection();
-                view1.getTarget().getSelectionModel().clearSelection();
-                view1.getSource().requestLayout();
-                view1.getTarget().requestLayout();
-                view.getMessageLabel().setText("Currency abbreviation already exists, Currency updated successfully");
-            */
+
             } else {
                 dao.persist(currency);
                 view.getMessageLabel().setText("Added");
-                //Stage stage = (Stage) view.getSaveButton().getScene().getWindow();
-                //stage.close();
-
             }
         }catch (NumberFormatException ex) {
             view.getMessageLabel().setText("Rate must be a valid number, eg. 123456.00");
